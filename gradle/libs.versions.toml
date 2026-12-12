@@ -11,7 +11,7 @@ paper-api = { group = "io.papermc.paper", name = "paper-api", version.ref = "pap
 betonquest = { group = "org.betonquest.betonquest", name = "core", version = "3.3.0" }
 # BetonQuestApi などの公開 API は api モジュールにある
 betonquest-api = { group = "org.betonquest.betonquest", name = "api", version = "3.3.0" }
-mineauth-api = { group = "party.morino", name = "mineauth-api", version = "1.0.2" }
+mineauth-api = { group = "party.morino", name = "mineauth-api", version = "1.0.3" }
 
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutine" }
