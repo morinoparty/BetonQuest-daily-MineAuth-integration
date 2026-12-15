@@ -49,6 +49,14 @@ jobs:
             exit 0
           fi
 
+          # GITHUB_TOKEN には workflows 権限がなく、.github/workflows を変える PR をマージできない
+          # (マージが拒否されて失敗する) ので、人がマージするよう通知だけ出す
+          changed=$(gh pr view "$pr" --repo "$REPO" --json files --jq '.files[].path')
+          if grep -q '^\.github/workflows/' <<<"$changed"; then
+            echo "::notice::PR #$pr changes .github/workflows; GITHUB_TOKEN cannot merge it, so merge it by hand"
+            exit 0
+          fi
+
           # Dependabot のコミットメッセージにある update-type で major の更新を見分ける
           message=$(gh api "repos/$REPO/commits/$HEAD_SHA" --jq .commit.message)
           if grep -q 'update-type: version-update:semver-major' <<<"$message"; then
