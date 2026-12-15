@@ -8,3 +8,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # ワークフローを変える PR は GITHUB_TOKEN では自動マージできず人がマージするので、すべて 1 つの PR にまとめる
+    groups:
+      github-actions:
+        patterns:
+          - "*"
