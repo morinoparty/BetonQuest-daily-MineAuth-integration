@@ -1,7 +1,20 @@
 version: 2
+# Dependabot のプロキシは既定の許可リストにないホストへの通信を 403 (egress not allowlisted) で止め、
+# private_source_authentication_failure として報告する。build.gradle.kts の公開リポジトリのうち
+# 許可リストにないものは、認証情報なしの registries として宣言して許可リストに載せる
+registries:
+  betonquest:
+    type: maven-repository
+    url: https://repo.betonquest.org/betonquest/
+  minebench:
+    type: maven-repository
+    url: https://repo.minebench.de/
 updates:
   - package-ecosystem: "gradle"
     directory: "/"
+    registries:
+      - betonquest
+      - minebench
     schedule:
       interval: "weekly"
   - package-ecosystem: "github-actions"
